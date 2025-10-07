@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopVerse — Sign In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.3;
+      animation: floatY 6s ease-in-out infinite;
+    }
+    .logo-text {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+  </style>
+</head>
+
+<body class="relative min-h-screen bg-gradient-to-br from-teal-900 via-teal-700 to-orange-600 flex items-center justify-center overflow-hidden px-4 sm:px-6">
+
+  <!-- Decorative Blobs -->
+  <div class="blob w-56 h-56 sm:w-72 sm:h-72 bg-orange-400 top-8 left-4"></div>
+  <div class="blob w-72 h-72 sm:w-96 sm:h-96 bg-teal-400 bottom-6 right-4" style="animation-delay: 2s;"></div>
+
+  <main class="relative z-10 w-full max-w-sm sm:max-w-md md:max-w-lg p-6 sm:p-8 rounded-3xl bg-white/10 backdrop-blur-lg border border-white/20 shadow-2xl">
+    <!-- Header / Logo -->
+    <header class="flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-4 mb-6 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-3">
+        <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" rx="16" width="84" height="84" fill="#FF7A18"></rect>
+          <path d="M30 70 L50 30 L70 70 Z" fill="#04BFBF"></path>
+        </svg>
+        <div>
+          <div class="text-white logo-text text-2xl sm:text-3xl">ShopVerse</div>
+          <div class="text-sm text-white/80">Orange • Teal • Demo Store</div>
+        </div>
+      </div>
+      <div class="mt-1 sm:ml-auto text-xs sm:text-sm text-white/70">Welcome back</div>
+    </header>
+
+    <h1 class="text-2xl sm:text-3xl font-bold text-white mb-2 sm:mb-3 text-center sm:text-left">Sign In</h1>
+    <p class="text-sm text-white/80 mb-6 text-center sm:text-left">Use your account to access the store.</p>
+
+    <form id="signinForm" class="space-y-4 sm:space-y-5">
+      <div>
+        <label class="text-sm text-white/90">Email</label>
+        <input id="si-email" type="email" required placeholder="you@example.com"
+          class="mt-1 w-full px-4 py-2 rounded-lg bg-white/10 text-white placeholder-white/60 outline-none focus:ring-2 focus:ring-teal-300 transition" />
+      </div>
+
+      <div>
+        <label class="text-sm text-white/90">Password</label>
+        <input id="si-password" type="password" required placeholder="Your password"
+          class="mt-1 w-full px-4 py-2 rounded-lg bg-white/10 text-white placeholder-white/60 outline-none focus:ring-2 focus:ring-teal-300 transition" />
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3 mt-5">
+        <button type="submit"
+          class="w-full sm:flex-1 py-2 rounded-lg bg-gradient-to-r from-teal-400 to-orange-400 text-black font-semibold hover:scale-105 transition-transform">
+          Sign In
+        </button>
+        <a href="../index.html" class="text-sm text-white/90 underline hover:text-white">Sign Up</a>
+      </div>
+
+      <p id="si-msg" class="text-sm text-center mt-3"></p>
+    </form>
+  </main>
+
+  <script src="./app-signin.js"></script>
+</body>
+</html>

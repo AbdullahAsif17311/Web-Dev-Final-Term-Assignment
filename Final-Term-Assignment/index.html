@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopVerse — Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      animation: floatY 6s ease-in-out infinite;
+    }
+    .logo-text {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-teal-900 via-teal-700 to-orange-700 flex items-center justify-center overflow-hidden px-4 sm:px-6">
+
+  <!-- Decorative blobs -->
+  <div class="blob w-56 h-56 sm:w-72 sm:h-72 bg-orange-400 left-4 top-8"></div>
+  <div class="blob w-72 h-72 sm:w-96 sm:h-96 bg-teal-400 right-4 bottom-8" style="animation-delay:2s"></div>
+
+  <main class="relative z-10 w-full max-w-lg sm:max-w-xl p-6 sm:p-8 rounded-3xl bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl">
+    
+    <!-- Header / Logo -->
+    <header class="flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4 mb-6 text-center sm:text-left">
+      <div class="flex items-center gap-3 justify-center sm:justify-start">
+        <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" rx="16" ry="16" width="84" height="84" fill="#FF7A18" />
+          <path d="M30 70 L50 30 L70 70 Z" fill="#04BFBF" />
+        </svg>
+        <span class="text-white logo-text text-2xl sm:text-3xl">ShopVerse</span>
+      </div>
+      <p class="text-xs sm:text-sm text-white/80 sm:ml-auto">Premium demo • Orange & Teal</p>
+    </header>
+
+    <h1 class="text-2xl sm:text-3xl text-white font-bold mb-2 sm:mb-4 text-center sm:text-left">
+      Create your account
+    </h1>
+    <p class="text-sm text-white/80 mb-6 text-center sm:text-left">
+      Join ShopVerse to view premium products and deals.
+    </p>
+
+    <form id="signupForm" class="grid grid-cols-1 gap-4">
+      <!-- Email -->
+      <div>
+        <label class="text-sm text-white/90">Email</label>
+        <input id="su-email" type="email" required placeholder="you@example.com"
+          class="mt-1 w-full px-4 py-2 rounded-lg bg-white/10 text-white placeholder-white/60 outline-none focus:ring-2 focus:ring-orange-300 transition" />
+      </div>
+
+      <!-- Passwords -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm text-white/90">Password</label>
+          <input id="su-password" type="password" required placeholder="At least 6 characters"
+            class="mt-1 w-full px-4 py-2 rounded-lg bg-white/10 text-white placeholder-white/60 outline-none focus:ring-2 focus:ring-orange-300 transition" />
+        </div>
+        <div>
+          <label class="text-sm text-white/90">Confirm Password</label>
+          <input id="su-confirm" type="password" required placeholder="Confirm password"
+            class="mt-1 w-full px-4 py-2 rounded-lg bg-white/10 text-white placeholder-white/60 outline-none focus:ring-2 focus:ring-orange-300 transition" />
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3 items-center mt-4">
+        <button type="submit"
+          class="w-full sm:flex-1 py-2 rounded-lg bg-gradient-to-r from-orange-500 to-orange-400 text-black font-semibold hover:scale-105 transition-transform">
+          Create account
+        </button>
+        <a href="./SignIn/index.html" class="text-sm text-white/90 underline hover:text-white">
+          Sign In
+        </a>
+      </div>
+
+      <p id="su-msg" class="text-sm text-center mt-2"></p>
+    </form>
+  </main>
+
+  <script src="./app-signup.js"></script>
+</body>
+</html>
